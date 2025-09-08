@@ -21,7 +21,6 @@
     <img src="{{ dog_image }}" alt="Случайная собака">
 
     <script>
-        // Автоматическое обновление каждые 15 минут
         setInterval(function() {
             fetch('https://random.dog/woof.json')
                 .then(response => response.json())
@@ -31,7 +30,7 @@
                 .catch(error => {
                     console.log('Ошибка при загрузке изображения');
                 });
-        }, 900000); // 15 минут = 900000 миллисекунд
+        }, 90000);
     </script>
 </body>
 </html>
