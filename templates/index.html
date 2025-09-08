@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Собака дня</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Собака дня</h1>
+    <img src="{{ dog_image }}" alt="Случайная собака">
+
+    <script>
+        // Автоматическое обновление каждые 15 минут
+        setInterval(function() {
+            fetch('https://random.dog/woof.json')
+                .then(response => response.json())
+                .then(data => {
+                    document.querySelector('img').src = data.url;
+                })
+                .catch(error => {
+                    console.log('Ошибка при загрузке изображения');
+                });
+        }, 900000); // 15 минут = 900000 миллисекунд
+    </script>
+</body>
+</html>
